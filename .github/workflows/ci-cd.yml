@@ -34,8 +34,8 @@ jobs:
       - name: Smoke test container
         run: |
           podman run -d --name smoke -p 8080:8080 $LOCAL_IMAGE
-          sleep 3
-          curl -f http://localhost:8080/health
+          sleep 5
+          curl -f --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8080/health
           podman rm -f smoke
 
       - name: Simpan image sebagai arsip
